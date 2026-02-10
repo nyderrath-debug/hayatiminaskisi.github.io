@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sana Özel ❤️</title>
+    
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>❤️</text></svg>">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+    
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <style>
+        :root {
+            --primary-color: #833ab4;
+            --secondary-color: #fd1d1d;
+            --accent-color: #fcb045; /* Altın Sarısı */
+            --text-color: #ffffff;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #833ab4, #fd1d1d);
+            color: var(--text-color);
+            min-height: 100vh;
+        }
+
+        /* --- GİRİŞ EKRANI --- */
+        #login-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            transition: opacity 1s ease;
+        }
+
+        .login-box {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 40px;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        input {
+            padding: 15px;
+            border-radius: 30px;
+            border: none;
+            outline: none;
+            text-align: center;
+            font-size: 16px;
+            margin-top: 20px;
+            width: 200px;
+        }
+
+        .hint-text {
+            font-size: 0.85rem;
+            color: rgba(255, 255, 255, 0.8);
+            margin-top: 8px;
+            margin-bottom: 5px;
+            font-style: italic;
+        }
+
+        button {
+            padding: 12px 30px;
+            border-radius: 30px;
+            border: none;
+            background: var(--accent-color);
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 15px;
+            transition: transform 0.2s;
+        }
+
+        button:hover {
+            transform: scale(1.05);
+        }
+
+        /* --- ANA İÇERİK --- */
+        #main-content {
+            display: none;
+            padding: 20px;
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+            opacity: 0;
+            transition: opacity 2s ease;
+        }
+
+        h1, h2 {
+            font-family: 'Dancing Script', cursive;
+        }
+
+        .section {
+            background: rgba(255, 255, 255, 0.1);
+            margin: 20px 0;
+            padding: 20px;
+            border-radius: 15px;
+            backdrop-filter: blur(5px);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        /* --- FOTOĞRAF ALANI --- */
+        .profile-img-container {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 25px;
+            margin-top: 10px;
+        }
+
+        .profile-img {
+            width: 320px; 
+            height: 220px;
+            object-fit: cover;
+            object-position: center;
+            border-radius: 35px; 
+            border: 3px solid var(--accent-color); 
+            box-shadow: 0 10px 20px rgba(0,0,0,0.3), 0 0 15px rgba(252, 176, 69, 0.3);
+            animation: pulse 3s infinite;
+        }
+
+        /* --- HARİTA KUTUSU --- */
+        .map-container {
+            width: 100%;
+            height: 250px;
+            border-radius: 15px;
+            overflow: hidden; 
+            border: 2px solid var(--accent-color); 
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            margin-top: 15px;
+        }
+        
+        iframe {
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+        /* MÜZİK BUTONU */
+        .music-control {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 15px 25px;
+            border-radius: 50px;
+            display: inline-flex;
+            align-items: center;
+            gap: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255,255,255,0.3);
+            margin-bottom: 20px;
+            user-select: none;
+        }
+        
+        .music-control:hover {
+            background: rgba(255, 255, 255, 0.35);
+            transform: scale(1.05);
+            box-shadow: 0 0 15px rgba(255, 255, 255, 0.2);
+        }
+
+        .music-icon {
+            font-size: 24px;
+            animation: spin 3s linear infinite;
+            animation-play-state: paused; 
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.03); }
+            100% { transform: scale(1); }
+        }
+
+        @keyframes spin {
+            100% { transform: rotate(360deg); }
+        }
+
+        #counter {
+            font-size: 1.3rem;
+            font-weight: bold;
+            margin: 20px 0;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+        }
+
+        #love-reason {
+            font-style: italic;
+            min-height: 30px;
+            margin-top: 10px;
+            font-size: 1.1rem;
+            color: #ffeaa7;
+        }
+
+        /* DAKTİLO EFEKTİ İÇİN YANIP SÖNEN İMLEÇ */
+        #typing-text {
+            border-right: 2px solid rgba(255,255,255,0.7);
+            white-space: pre-wrap; /* Satır atlamaları korur */
+            display: inline;
+        }
+
+        ul { list-style: none; padding: 0; text-align: left; }
+        li { padding: 12px; border-bottom: 1px solid rgba(255,255,255,0.1); }
+        input[type="checkbox"] { margin-right: 10px; accent-color: var(--accent-color); transform: scale(1.2); }
+    </style>
+</head>
+<body>
+
+    <audio id="bg-music" loop>
+        <source src="sarki.mp3" type="audio/mpeg">
+    </audio>
+
+    <div id="login-screen">
+        <div class="login-box">
+            <h1>Hoş Geldin Sevgilim</h1>
+            <p>Giriş yapmak için şifreyi gir:</p>
+            <input type="password" id="password-input" placeholder="Şifre...">
+            <p class="hint-text">(İpucu: İlk sevgili olduğumuz tarih)</p>
+            <button onclick="checkPassword()">Giriş Yap</button>
+            <p id="error-msg" style="color: var(--accent-color); display: none; margin-top:10px;">Şifre yanlış meleğim :)</p>
+        </div>
+    </div>
+
+    <div id="main-content">
+        
+        <div class="profile-img-container">
+            <img src="biz.jpg" alt="Bizim Fotoğrafımız" class="profile-img">
+        </div>
+        
+        <h1>Birlikte Nice Senelere</h1>
+
+        <div class="music-control" onclick="toggleMusic()">
+            <div class="music-icon" id="music-icon">💿</div>
+            <span id="music-text">Bizim Şarkımız İçin Tıkla 🎵</span>
+        </div>
+        
+        <div class="section">
+            <h2>Seninle Geçen Zaman</h2>
+            <div id="counter">Hesaplanıyor...</div>
+        </div>
+
+        <div class="section">
+            <h2>Neden Seni Seviyorum?</h2>
+            <button onclick="showReason()">Tıkla ve Gör</button>
+            <p id="love-reason"></p>
+        </div>
+
+        <div class="section">
+            <h2>2026 Hedeflerimiz</h2>
+            <ul>
+                <li><input type="checkbox"> Birlikte şehirdışına çıkmak</li>
+                <li><input type="checkbox"> Yeni hobiler edinmek</li>
+                <li><input type="checkbox"> Birlikte yemek yapmak</li>
+                <li><input type="checkbox"> Sabaha kadar film maratonu</li>
+                <li><input type="checkbox"> Yeni couple akım videoları çekmek</li>
+            </ul>
+        </div>
+
+        <div class="section">
+            <h2>Bizim Hikayemiz</h2>
+            <ul style="text-align: center;">
+                <li><strong>01.10.2025:</strong> Konuşmaya başladığımız o harika gün ❤️</li>
+                <li><strong>02.10.2025:</strong> First Date</li>
+                <li><strong>13.10.2025:</strong> ❤️</li>
+                <li><strong>14.12.2025:</strong> 💐</li>
+                <li><strong>31.12.2025:</strong> İlk Yılbaşı ve bu websiteyi ilk gördüğün gün</li>
+                <li><strong>∞.∞.∞:</strong> Bir ömür biriktireceğimiz güzel anılarımız</li>
+            </ul>
+        </div>
+
+        <div class="section">
+            <h2>Sana Notum...</h2>
+            <p style="text-align: justify; line-height: 1.6; min-height: 150px;">
+                <span id="typing-text"></span>
+            </p>
+        </div>
+
+        <div class="section">
+            <h2>Burası Çok Özel...</h2>
+            <p>Her şey burada başladı - 2 Ekim 2025 16.00 </p>
+            <div class="map-container">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3112.1022983764815!2d35.46994777578237!3d38.73841467175846!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x152b118ca02a8057%3A0x4fbc2879614f1c68!2sThe%20House%20Cafe%20M%C3%BCze!5e0!3m2!1str!2str!4v1767124951644!5m2!1str!2str" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // --- AYARLAR ---
+        const PASSCODE = "1310"; 
+        const START_DATE = new Date("2025-10-02T16:00:00"); 
+        
+        // DAKTİLO İÇİN METİN (Burayı istediğin gibi düzenleyebilirsin)
+        const noteContent = `Canım sevgilim,
+
+Seninle geçen her an, kalbimde sakladığım en kıymetli anılara dönüşüyor. Gülüşünle huzur buluyor, varlığınla kendimi tamamlanmış hissediyorum. Hayatıma kattığın sevgi, sıcaklık ve umut için sana her gün yeniden şükrediyorum.
+
+Yeni bir yıla seninle el ele girmek, geleceğe dair en güzel dileğim. İyi ki yollarımız kesişmiş, iyi ki sevgilimsin, iyi ki kalbimde yerin var.
+
+Seni her geçen gün daha çok seviyorum; dünüm, bugünüm ve yarınım sensin. 💖`;
+
+        function checkPassword() {
+            const input = document.getElementById("password-input").value;
+            const loginScreen = document.getElementById("login-screen");
+            const mainContent = document.getElementById("main-content");
+            const errorMsg = document.getElementById("error-msg");
+
+            if(input === PASSCODE) {
+                // 1. Şifre doğruysa KONFETİ PATLAT! 
+                confetti({
+                    particleCount: 150,
+                    spread: 70,
+                    origin: { y: 0.6 }
+                });
+
+                loginScreen.style.opacity = "0";
+                setTimeout(() => {
+                    loginScreen.style.display = "none";
+                    mainContent.style.display = "block";
+                    setTimeout(() => {
+                        mainContent.style.opacity = "1";
+                        // 2. Sayfa açılınca DAKTİLO efektini başlat
+                        startTyping();
+                    }, 50);
+                }, 1000);
+            } else {
+                errorMsg.style.display = "block";
+            }
+        }
+
+        // --- DAKTİLO EFEKTİ FONKSİYONU ---
+        function startTyping() {
+            const textElement = document.getElementById("typing-text");
+            let index = 0;
+            textElement.innerHTML = ""; // Önce temizle
+
+            function type() {
+                if (index < noteContent.length) {
+                    textElement.innerHTML += noteContent.charAt(index);
+                    index++;
+                    setTimeout(type, 50); // Yazma hızı (düşük = hızlı)
+                } else {
+                    // Yazma bitince imleci kaldır
+                    textElement.style.borderRight = "none";
+                }
+            }
+            type();
+        }
+
+        // --- MÜZİK KONTROLÜ ---
+        const music = document.getElementById("bg-music");
+        const musicIcon = document.getElementById("music-icon");
+        const musicText = document.getElementById("music-text");
+        let isPlaying = false;
+
+        function toggleMusic() {
+            if (isPlaying) {
+                music.pause();
+                musicIcon.style.animationPlayState = "paused";
+                musicText.innerText = "Müziği Başlat 🎵";
+                isPlaying = false;
+            } else {
+                music.play();
+                musicIcon.style.animationPlayState = "running";
+                musicText.innerText = "Çalıyor: Bizim Şarkımız ❤️";
+                isPlaying = true;
+            }
+        }
+
+        // --- SAYAÇ ---
+        function updateCounter() {
+            const now = new Date();
+            const diff = now - START_DATE;
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+            const minutes = Math.floor((diff / 1000 / 60) % 60);
+            const seconds = Math.floor((diff / 1000) % 60);
+            document.getElementById("counter").innerHTML = 
+                `${days} Gün ${hours} Saat ${minutes} Dakika ${seconds} Saniye`;
+        }
+        setInterval(updateCounter, 1000);
+
+        // --- SÖZLER ---
+        const reasons = [
+            "Gülüşünle en kötü günümü bile aydınlatıyorsun.",
+            "Bana bakarken gözlerinin içinin gülmesini seviyorum.",
+            "Seninle saatlerce boş yapabilmeyi seviyorum :)",
+            "Birlikte kurduğumuz hayalleri seviyorum.",
+            "Sesini duyduğum an huzur bulmamı seviyorum.",
+            "Başımı omzuna yasladığımda hissettiğim güveni seviyorum.",
+            "Zeki olmanı ve olaylara bakış açını seviyorum.",
+            "Her gün seni daha çok sevmeyi seviyorum."
+        ];
+        let lastIndex = -1; 
+        function showReason() {
+            if (reasons.length === 0) return;
+            let randomIndex;
+            do {
+                randomIndex = Math.floor(Math.random() * reasons.length);
+            } while (randomIndex === lastIndex || !reasons[randomIndex]);
+            lastIndex = randomIndex;
+            document.getElementById("love-reason").innerText = reasons[randomIndex];
+        }
+    </script>
+</body>
+</html>
